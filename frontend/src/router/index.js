@@ -22,6 +22,11 @@ const routes = [
         component: () => import('@/views/PublicEventView.vue'),
       },
       {
+        path: 'eintragen/:slug',
+        name: 'event-entry',
+        component: () => import('@/views/EventEntryView.vue'),
+      },
+      {
         path: 'admin',
         name: 'admin',
         component: () => import('@/views/AdminView.vue'),
