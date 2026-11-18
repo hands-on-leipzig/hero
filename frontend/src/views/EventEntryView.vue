@@ -20,6 +20,7 @@ const people = ref([])
 const form = ref(null)
 const person = ref({ first_name: '', last_name: '', mobile: '', organization: '' })
 const detail = ref({ t_shirt_cut: null, t_shirt_size: null, meal: null })
+const photoConsent = ref(null)
 const custom = ref({})
 
 const activeEmail = computed(() => (
@@ -61,6 +62,7 @@ function applyForm(payload) {
     t_shirt_size: payload?.detail?.t_shirt_size ?? null,
     meal: payload?.detail?.meal ?? null,
   }
+  photoConsent.value = payload?.detail?.photo_consent ?? null
   custom.value = { ...(payload?.custom || {}) }
 }
 
@@ -68,6 +70,11 @@ const fields = computed(() => form.value?.fields || [])
 const hasShirt = computed(() => fields.value.some((field) => field.editor === 't_shirt'))
 const hasMeal = computed(() => fields.value.some((field) => field.editor === 'meal'))
 const hasPhoto = computed(() => fields.value.some((field) => field.key === 'photo_consent'))
+const photoMessage = computed(() => {
+  if (photoConsent.value === true) return t('entry.photoDone')
+  if (photoConsent.value === false) return t('entry.photoDenied')
+  return t('entry.photoPending')
+})
 const customFields = computed(() => fields.value.filter((field) => field.kind === 'custom'))
 
 async function loadLookup() {
@@ -212,7 +219,7 @@ if (step.value === 'form') loadLookup()
       <label>{{ t('entry.lastName') }}<input v-model="person.last_name" type="text" required></label>
       <label>{{ t('entry.mobile') }}<input v-model="person.mobile" type="tel"></label>
       <label>{{ t('entry.organization') }}<input v-model="person.organization" type="text"></label>
-      <p v-if="hasPhoto">{{ t('entry.photo') }}</p>
+      <p v-if="hasPhoto">{{ photoMessage }}</p>
       <label v-if="hasShirt">{{ t('entry.shirtCut') }}
         <select v-model="detail.t_shirt_cut">
           <option :value="null">?</option>
