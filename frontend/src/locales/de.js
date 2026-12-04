@@ -102,6 +102,16 @@ export default {
     loadError: 'Einstellungen konnten nicht geladen werden.',
     retry: 'Erneut versuchen',
   },
+  apply: {
+    kicker: 'Mithelfen',
+    loading: 'Veranstaltung wird geladen…',
+    loadError: 'Die offenen Rollen konnten nicht geladen werden.',
+    pickRole: 'Für welche Rolle möchtest du dich melden?',
+    roleGone: '„{role}“ wird bei dieser Veranstaltung gerade nicht mehr gesucht.',
+    noOpenRoles: 'Für diese Veranstaltung sind gerade keine Rollen offen.',
+    notFoundTitle: 'Veranstaltung nicht gefunden',
+    notFound: 'Diese Veranstaltung sucht gerade keine Helfer:innen oder liegt schon zurück.',
+  },
   inquiry: {
     title: 'Regionalpartner anfragen',
     lead: 'Anfrage für {role} bei {event}.',

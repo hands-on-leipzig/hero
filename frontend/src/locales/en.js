@@ -102,6 +102,16 @@ export default {
     loadError: 'Settings could not be loaded.',
     retry: 'Retry',
   },
+  apply: {
+    kicker: 'Volunteer',
+    loading: 'Loading event…',
+    loadError: 'Open roles could not be loaded.',
+    pickRole: 'Which role would you like to volunteer for?',
+    roleGone: '“{role}” is no longer needed at this event.',
+    noOpenRoles: 'This event has no open roles right now.',
+    notFoundTitle: 'Event not found',
+    notFound: 'This event is not looking for volunteers right now, or it is already over.',
+  },
   inquiry: {
     title: 'Contact the regional partner',
     lead: 'You would like to help as {role} at {event}.',

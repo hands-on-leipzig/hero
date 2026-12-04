@@ -27,6 +27,11 @@ const routes = [
         component: () => import('@/views/EventEntryView.vue'),
       },
       {
+        path: 'mithelfen/:slug',
+        name: 'event-apply',
+        component: () => import('@/views/EventApplyView.vue'),
+      },
+      {
         path: 'admin',
         name: 'admin',
         component: () => import('@/views/AdminView.vue'),
