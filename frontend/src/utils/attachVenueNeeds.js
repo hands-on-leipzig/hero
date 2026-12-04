@@ -15,7 +15,8 @@ export function attachVenueNeeds(venues, openings) {
   }
 
   return venues.map((venue) => {
-    const opening = byDraht.get(Number(venue.id))
+    const drahtId = Number(venue.id)
+    const opening = byDraht.get(drahtId)
     if (!opening) {
       return {
         ...venue,
@@ -27,16 +28,50 @@ export function attachVenueNeeds(venues, openings) {
         region: venue.region || null,
       }
     }
+    const helperSearch = helperSearchForVenue(opening, drahtId)
     return {
       ...venue,
-      seeking: !!opening.seeking,
-      helper_search: opening.helper_search ?? null,
+      seeking: !!opening.seeking && hasRoles(helperSearch),
+      helper_search: helperSearch,
       public_url: opening.public_url || venue.frontendUrl || null,
       flow_event_id: opening.id ?? null,
       partner: opening.partner || venue.partner || null,
       region: opening.region || venue.region || null,
     }
   })
+}
+
+/**
+ * Explore and Challenge can share one FLOW event, so its helper search lists the roles of
+ * both programs. A venue is one program only: keep the cross and local scopes and the scope
+ * of the venue's own program, drop the other program's.
+ *
+ * @param {object} opening
+ * @param {number} drahtId
+ * @returns {object|null}
+ */
+function helperSearchForVenue(opening, drahtId) {
+  const helperSearch = opening.helper_search ?? null
+  const scopes = helperSearch?.scopes
+  if (!Array.isArray(scopes)) return helperSearch
+
+  const entry = (opening.draht_programs || []).find((p) => Number(p?.draht_id) === drahtId)
+  const programId = Number(entry?.program_id)
+  // Older FLOW without draht_programs, or no program stored: nothing to filter by.
+  if (!Number.isFinite(programId) || programId <= 0) return helperSearch
+
+  return {
+    ...helperSearch,
+    scopes: scopes.filter((scope) => scope?.program_id == null || Number(scope.program_id) === programId),
+  }
+}
+
+/**
+ * @param {object|null} helperSearch
+ * @returns {boolean}
+ */
+function hasRoles(helperSearch) {
+  return (helperSearch?.scopes || []).some((scope) => (scope?.roles || []).length > 0)
 }
 
 /**
