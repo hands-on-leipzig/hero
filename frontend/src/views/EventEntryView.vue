@@ -3,6 +3,7 @@ import { computed, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import axios from 'axios'
+import { flowApiBase } from '@/utils/flowApi'
 import { authenticated, getToken, login, updateToken, userProfile } from '@/auth/keycloak'
 
 const route = useRoute()
@@ -27,16 +28,7 @@ const activeEmail = computed(() => (
   authenticated.value && userProfile.value?.email ? userProfile.value.email : email.value.trim()
 ))
 
-function flowBase() {
-  if (import.meta.env.VITE_FLOW_API_URL) return String(import.meta.env.VITE_FLOW_API_URL).replace(/\/$/, '')
-  const host = window.location.hostname
-  const tier = host.startsWith('dev.') || host === 'localhost' || host === '127.0.0.1'
-    ? 'dev.'
-    : host.startsWith('test.') ? 'test.' : ''
-  return `https://${tier}flow.hands-on-technology.org/api`
-}
-
-const flow = axios.create({ baseURL: flowBase() })
+const flow = axios.create({ baseURL: flowApiBase() })
 
 async function headers() {
   const value = {}
