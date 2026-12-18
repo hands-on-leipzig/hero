@@ -7,6 +7,7 @@ import { fetchVolunteerOpenings } from '@/services/api'
 import { fetchPublicVenues } from '@/services/publicVenues'
 import { attachVenueNeeds } from '@/utils/attachVenueNeeds'
 import { venueEventRoute } from '@/utils/venueEventRoute'
+import { flowApiBase } from '@/utils/flowApi'
 import VenueNeeds from '@/components/VenueNeeds.vue'
 import VolunteerInquiryModal from '@/components/VolunteerInquiryModal.vue'
 import logoFll from '@/assets/FIRSTLego_IconVert_RGB.png'
@@ -24,6 +25,8 @@ const ONLY_SEEKING_KEY = 'hero.events.onlySeeking'
 const onlySeeking = ref(sessionStorage.getItem(ONLY_SEEKING_KEY) !== '0')
 watch(onlySeeking, (value) => sessionStorage.setItem(ONLY_SEEKING_KEY, value ? '1' : '0'))
 const inquiry = ref({ venue: null, role: '' })
+/** The detail map places its pin through FLOW. */
+const geocodeUrl = `${flowApiBase()}/geocode`
 
 const catalogVenues = computed(() => {
   if (!onlySeeking.value) return venues.value
@@ -153,6 +156,7 @@ onMounted(loadEvents)
           :selected-venue="selectedVenue"
           state-key="hero.events.catalog"
           :event-href="venueEventHref"
+          :geocode-url="geocodeUrl"
           @select="openVenueDetail"
           @close="closeVenueDetail"
         >
